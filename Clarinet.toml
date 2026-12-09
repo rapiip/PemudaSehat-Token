@@ -5,6 +5,11 @@ authors = ["Rapiip"]
 telemetry = true
 cache_dir = "./.clarinet"
 
+[contracts.sip-010-trait]
+path = "contracts/sip-010-trait.clar"
+clarity_version = 2
+epoch = 2.4
+
 [contracts.simple-token-1]
 path = "contracts/PemudaSehat.clar"
 clarity_version = 2
