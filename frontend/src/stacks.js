@@ -1,17 +1,20 @@
-import { StacksMainnet, StacksTestnet, StacksMocknet } from '@stacks/network';
+import { StacksMainnet, StacksTestnet, StacksMocknet } from '@stacks/network'
+import { resolveStacksConfig } from './lib/stacksConfig'
 
-export const NET = import.meta.env.VITE_STACKS_NETWORK;
-export const CONTRACT_ADDRESS = import.meta.env.VITE_CONTRACT_ADDRESS;
-export const CONTRACT_NAME = import.meta.env.VITE_CONTRACT_NAME;
-export const ASSET_NAME = import.meta.env.VITE_ASSET_NAME; // (define-fungible-token <ini>)
-export const API_URL = import.meta.env.VITE_STACKS_API_URL; // hanya untuk devnet
+const config = resolveStacksConfig(import.meta.env)
 
-export const CONTRACT_ID = `${CONTRACT_ADDRESS}.${CONTRACT_NAME}`;
-export const ASSET_ID = `${CONTRACT_ID}::${ASSET_NAME}`;
+export const NET = config.net
+export const CONTRACT_ADDRESS = config.contractAddress
+export const CONTRACT_NAME = config.contractName
+export const ASSET_NAME = config.assetName
+export const API_URL = config.apiUrl
+
+export const CONTRACT_ID = config.contractId
+export const ASSET_ID = config.assetId
 
 export const NETWORK =
   NET === 'mainnet'
     ? new StacksMainnet()
     : NET === 'devnet'
     ? new StacksMocknet({ url: API_URL })
-    : new StacksTestnet();
+    : new StacksTestnet()
