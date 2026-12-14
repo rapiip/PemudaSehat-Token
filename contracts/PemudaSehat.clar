@@ -1,4 +1,4 @@
-(impl-trait .sip-010-trait.sip-010-trait)
+(impl-trait .sip-010-trait.sip010-ft-trait)
 
 ;; Definisikan token dengan batas suplai maksimum (1.000.000.000 PSHT, 6 desimal)
 (define-constant MAX-SUPPLY u1000000000000000)
@@ -21,7 +21,7 @@
 (define-constant token-name "PemudaSehat Token")
 (define-constant token-symbol "PSHT")
 (define-constant token-decimals u6)
-(define-constant token-uri u"https://workshop.blockdev.id/token.json")
+(define-constant token-uri u"https://raw.githubusercontent.com/rapiip/PemudaSehat-Token/main/token-management-system/frontend/public/token.json")
 
 ;; Helpers
 (define-read-only (is-owner (p principal)) (is-eq p (var-get owner)))

@@ -10,4 +10,5 @@ npm-debug.log*
 coverage
 *.info
 costs-reports.json
+deployments/default.simnet-plan.yaml
 node_modules
